@@ -1,0 +1,682 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=34mm,right=34mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec,tikz}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Four-set covers at small clique covering gap},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\linespread{1.20}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-clique-gap}{\texttt{github.com/Javilop/erdos-719-clique-gap}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Packing and covering}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 18 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\K}{K_{r+1}^{(r)}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Kf}{K_4}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\om}{\mathbin{\backslash}}
+\newcommand{\newsec}[2]{\newpage\sect{#1}{#2}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\row}[1]{\binom{#1}{4}}
+\newcommand{\U}{\mathcal U}
+\begin{document}
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Four-set covers at small\\clique covering gap\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 18 December 2026\par
+\medskip
+\heading{Abstract}
+We prove the four-set case of the Aharoni--Zerbib covering
+inequality~\cite{az}
+when the clique cover number of the contact graph exceeds
+its independence number by at most four. The size of the
+ground set, the packing number and the number of sets
+through a triple are unrestricted. For each fixed upper bound
+$g$ on the gap we also reduce the inequality to a finite test
+on $O(g^{3/2})$ ground points. The proof uses shared payments
+along paths, a bipartite matching and the geometry of the
+five four-subsets of a five-set.
+
+\sect{1}{The statements}
+Let $\F$ be any finite family of distinct four-sets. Call its
+members \emph{rows} and their triples \emph{faces}. Two rows
+touch if they share a face, including when equal. Otherwise
+they avoid one another. The contact graph $X$ on $\F$ joins
+distinct touching rows. Its independence number $m$ is the
+maximum size of a packing of mutually avoiding rows.
+
+Let $\tau$ be the minimum number of faces covering all rows
+by inclusion. Write $q$ for the least number of groups
+partitioning $\F$ such that the rows in each group touch
+pairwise. This is the vertex clique cover number $\theta(X)$.
+Our parameter is the covering gap~\cite{gap}
+\[
+                d=q-m=\theta(X)-\alpha(X).
+\]
+\heading{Theorem 1}
+If $d\le4$, then $\tau\le3m$.
+
+One certificate for the hypothesis consists of a packing of
+size $a$ and a partition into at most $a+4$ groups. Neither
+object needs an optimality certificate.
+
+\heading{Idea of the proof}
+Inside each group we can specify two of the faces to buy.
+This makes paths between groups useful. A shortage of long
+paths leaves many mutually avoiding groups, each consisting
+of all five rows on five points. We show that too few groups
+remain to block the choices available in these five-sets.
+
+\newsec{2}{A finite reduction and the application}
+\heading{Theorem 2}
+Fix an integer $g\ge1$ and put $b_g=3g-1$. Define
+\[
+ Q_g=\left\lfloor \frac72 b_g+
+       \max\left\{5b_g,\frac{\sqrt3}{2} b_g^{3/2}\right\}\right\rfloor .
+\]
+If any family with $d\le g$ violates $\tau\le3m$, some such
+family uses at most $5Q_g$ points and has $q\le Q_g$.
+For instance $Q_5=119$.
+
+Theorem~2 is a finite reduction for each fixed gap.
+It does not bound the gap for arbitrary input. We prove both
+theorems for arbitrary subfamilies of the four-subsets, with
+no closure condition. For background on clique covers of the
+full Johnson graph see Jørgensen~\cite{jo}.
+
+\heading{Erdős--Sauer}
+For a simple triple system $G_0$ take $\F$ to be all four-sets
+whose four faces belong to $G_0$. Removing a cover gives
+a tetrahedron-free triple system. Each packed tetrahedron
+can replace four single edges by one part, so Theorem~1 gives
+\[
+      |G_0|-3m\le |G_0|-\tau\le \ex_3(n,K_4^{(3)})
+               \qquad(d\le4).
+\]
+This proves the stated class of Erdős Problem~719~\cite{bloom}.
+The hypothesis concerns all tetrahedra of $G_0$.
+
+For larger rows one may use the link reduction of Davis and
+contributors~\cite{link}. Project the rows through a point,
+pack $a$ projected rows and cover the projections using at
+most $(k-2)a$ faces of size $k-2$. Lift these faces by the
+point and also buy the $a$ projected rows. Every remaining
+$k$-set avoids the lifted packing, so the step iterates.
+In particular the bound follows if the four-set instances
+used at the leaves all satisfy Theorem~1. One may use
+different applicable bounds at different leaves.
+
+\newsec{3}{Paying for contacts}
+A group is either a \emph{star}, with a common triple, or lies
+in a \emph{top} $\row W$ on five points. Indeed fix two of its
+rows $H+x,H+y$, where $+$ denotes adjoining a point. A row
+touching both but missing some point of $H$ has to use $x,y$
+and two points of $H$. Its presence excludes every further
+row $H+z$ with $z$ outside $H+x+y$. Singletons are stars.
+We use the star description whenever possible. A \emph{full}
+group consists of all five rows of a top. We sometimes call it
+$W$. Every other group costs at most two faces, by pairing
+the rows in the case of a top.
+
+\heading{Two prescriptions}
+We can cover a group with at most three faces including any
+two prescribed faces of its rows. In a star include the common
+face. In a top each face covers the two rows indexed by the
+two points it omits from $W$. Two distinct faces cover at least
+three rows of the full top, leaving at most two, covered by one
+face. We may complete a shorter list of requests arbitrarily.
+
+\heading{The contact graph of the groups}
+Fix a minimum partition. Its restriction to any selection of
+whole groups is minimum for their union, since a saving there
+would reduce $q$. Make a simple graph $G$ on the groups,
+joining two when some two of their rows touch. A saving is
+measured from the price of three faces per group.
+
+Each linear forest in $G$ saves at least one per edge. A linear forest
+is a disjoint union of paths, allowing isolated vertices.
+On every edge prescribe a common face at both ends. Walking
+along each path, each group after the first has a payment
+already made. Repetitions of a face cause no problem.
+
+On a cycle of length $s$ the saving is at least $s$ if the
+chosen contact faces are not all identical. For each face,
+the edges requesting it now form a forest, so the number
+of distinct group payments for that face exceeds the number
+of such edges by at least one.
+
+\newsec{4}{A maximum linear forest}
+For either theorem suppose that a counterexample exists with
+$d\le g$. Choose one with $m$ minimum subject to this condition.
+The case $d=0$ follows immediately from Section~3. The total
+saving on disjoint selections of groups cannot exceed
+\[
+                            b=3d-1.
+\]
+We use the following test repeatedly. If at most three payments
+remove at least one full group and leave packing number
+$m-1$, their residual family has clique cover number at most
+$q-1$. Its gap is at most $d$, so minimality of $m$ gives a
+contradiction. The same applies on simply deleting a full
+group of cost three if the packing number goes down by one.
+
+\heading{Blocking a full group}
+Deleting $W$ decreases $m$ by at most one since $W$ is a clique.
+It therefore leaves some packing of size $m$. That packing
+must touch all five rows of $W$. Every outside row meeting
+$W$ contains exactly one triple of $W$, hence blocks two
+of its rows. At least three distinct neighbouring groups are
+needed. If there are just three, their contacts in this packing
+are three triples of $W$ with empty intersection. Otherwise
+the row omitting a point of the intersection would be available.
+
+Choose a maximum-edge linear forest $B$ of $G$. Write $\ell$
+for its edge count and $h$ for its number of vertices of degree
+two. We have $\ell\le b$. Write $I$ for the full groups isolated
+in $B$. Each neighbour in $G$ of any member of $I$ has degree
+two in $B$, since one could otherwise extend the forest. In
+particular, the five-sets of $I$ have pairwise intersection
+at most two.
+
+There are $2\ell-h$ nonisolated groups. At most $b-\ell$
+isolates can be nonfull since each would save one more.
+Consequently
+\[
+       |I|\ge q-b-\ell+h\ge m-5d+2+h.                 \tag{1}
+\]
+
+\newsec{5}{A bipartite matching}
+Removing the $h$ degree-two vertices of $B$ leaves, in $G$,
+only isolated vertices and disjoint edges. Indeed a surviving
+edge can only join endpoints of the same path. A choice of
+one row per remaining group, all mutually avoiding, is possible.
+For each adjacent pair one can choose two avoiding rows by
+minimality of the partition. Such a choice for a set of groups
+will be called a \emph{transversal}. In particular
+\[
+                              h\ge d.                 \tag{2}
+\]
+
+Form a bipartite graph between $I$ and two copies of each
+of the $h$ vertices, using adjacency in $G$. A matching here
+is a linear forest in $G$, made of paths of at most two edges.
+Take a maximum matching and a minimum vertex cover.
+By Kőnig's theorem these have the same size, at most $b$.
+
+The cover contains both copies or neither of each duplicated
+vertex, since their neighbourhoods coincide. Let $D$ be the
+groups included on this side and put $p=|D|$. Let $\U$ be
+the members of $I$ outside the cover and $u=|\U|$. Each group
+in $\U$ has all its neighbours in $D$. Also each group of $D$
+has two matched neighbours in $\U$, all $2p$ distinct. Indeed
+the matching saturates the cover, and each matching edge
+uses just one cover vertex.
+
+Call the other $r=q-p-u$ groups $R$. We have
+\[
+     2p\le b,\qquad
+     u\ge |I|-b+2p\ge m-8d+3+h+2p.                  \tag{3}
+\]
+The two matched contacts at each group of $D$ save $2p$
+in total on $D\cup\U$. Thus any saving on $R$ is at most
+$b-2p$. This applies to every subset of $R$ as well.
+
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=0.82cm,thick,
+dot/.style={draw=sea,fill=sea!7,minimum size=6.5mm,circle,inner sep=0pt},
+dotd/.style={fill=sea,text=white,minimum size=7.6mm,circle,inner sep=0pt}]
+\small
+\foreach \x in {0,2,4,6,8}
+   \node[dot] (u\x) at (\x,2) {};
+\node[dotd] (d1) at (1,0) {$1$};
+\node[dotd] (d2) at (5,0) {$2$};
+\node[dot] (r) at (8,0) {$R$};
+\draw[ink!60,dashed] (u8)--(d2) (u2)--(d2) (d2)--(r);
+\draw[sea,very thick] (u0)--(d1)--(u2) (u4)--(d2)--(u6);
+\node[left] at (-0.4,2) {$\U$};
+\node[left] at (-0.4,0) {$D$};
+\end{tikzpicture}
+
+\parbox{0.95\linewidth}{\small\color{ink}
+Part of the graph, showing two groups of $D$ and their
+matched contacts with four different groups in $\U$ (solid).
+Some other contacts are shown dashed. There are no contacts
+from $\U$ to $R$.}
+\end{center}
+
+\newsec{6}{Two small incidence bounds}
+\heading{Lemma 3}
+Suppose every five-set in a family with pairwise intersections
+of size at most two has distinct pairs $P,Q$ in it, with $P$
+in a fixed triple $A$ and $Q$ in a fixed triple $B$. Then the
+family has size at most five.
+
+\begin{proof}
+Group the five-sets by $P$. Their parts outside a fixed $P$
+are disjoint. According as $|P\cap B|=0,1,2$ their number
+is at most $1,2,1$. In the last case they need the same point
+of $B$ outside $P$ to have $Q\ne P$. At least one of the
+three pairs of $A$ meets $B$ in either zero or two points.
+\end{proof}
+
+\heading{Lemma 4}
+At most five members of $I$ have all their neighbours in a
+fixed set of three groups.
+
+\begin{proof}
+Each such $W$ must touch all three groups. Fix for it the
+three contacts given by Section~4. The triples have empty
+intersection and hence are distinct.
+
+First suppose two groups are stars with common triples $A,B$.
+From their respective contact triples in $W$ choose pairs
+$P\subset A$ and $Q\subset B$. Each choice is possible since
+a contacting row has just one point outside its star triple.
+Use the count of Lemma~3, now allowing $P=Q$. Only the
+case $P\subset B$ requires attention.
+
+Suppose two five-sets use this $P$. Their parts outside $P$
+are disjoint, so one of them, say $W$, misses the point
+of $B$ outside $P$. Hence both its first two contact triples
+contain $P$, and the third must equal $W\ol P$. A top
+supporting the third group has only two points left to meet
+the other five-set. A star supporting it has only one point
+of its common triple left. Neither can supply the required
+contact with the other five-set.
+
+\newpage
+It remains to consider two groups in tops supported on
+five-sets $A,B$. The supports are distinct since the groups
+cannot merge. Each $W$ has at least three points of each
+support and must receive distinct triples from the two.
+Write $c=|A\cap B|$ and $j=|W\cap A\cap B|$, so $1\le j\le c$.
+
+\heading{If $c=1$}
+Each $W$ contains the common point and two points of each
+of the four-point differences. For a fixed point in $A\ol B$
+there can be at most two such $W$ containing it, since their
+pairs on the other side must be disjoint. Counting the two
+points of $W$ on the first side gives at most four sets.
+
+\heading{If $c=2$}
+For $j=2$ each set needs a separate point of $A\ol B$, giving
+at most three sets. For $j=1$ there is at most one per common
+point. Two using it would also meet on each side, since two
+pairs in three points intersect.
+
+\heading{If $c=3$}
+There is at most one set with $j=3$. For $j=2$ choose one
+point from each difference in $W$. These pairs cannot repeat
+because the two choices of common points already intersect.
+This gives at most four. If a set with $j=1$ occurs, it contains
+both differences in full and is unique. All sets with $j=2$
+must then miss its common point. Their common pair is fixed,
+giving at most two sets by disjointness outside that pair.
+
+\heading{If $c=4$}
+There are at most four sets with $j\ge3$ by their distinct
+common triples. A set with $j=2$ must use both points of
+the symmetric difference. Thus there are at most two, and
+if two occur their common pairs partition $A\cap B$. In that
+case $j=3$ is impossible. Indeed the three common points
+include one of these pairs, and distinct contact triples
+require at least one point of the symmetric difference,
+giving an intersection of size at least three. At most one
+set can have $j=4$. This proves the lemma.
+\end{proof}
+
+\newsec{7}{Transversals under a cost constraint}
+\heading{Lemma 5}
+A minimum partition into $r$ groups admits a transversal
+if its union cannot be covered with $3r-4$ faces or fewer.
+
+\begin{proof}
+First, if a family has packing number two and clique cover
+number three, its cost is at most five. Fix two avoiding rows.
+Every row touches one or both. Those touching just the first
+form a clique since two avoiding ones could be used with the
+second. The same holds with the roles reversed. A row touching
+both requires the fixed rows to share a pair and uses that pair
+and one additional point from each. Thus the contacts on either
+fixed row use at most two specified faces.
+
+If either clique is not full, pay two there and three on the
+other with the specified prescriptions. They cannot both be
+full. Their five-sets would meet in at most three points since
+the cliques have no common row. A further row must exist
+since the clique cover number is three. Each full group has at
+least three rows avoiding that further row. At most two rows
+of the first full group can touch the second group, through
+the only possible common triple. This gives a packing of three,
+a contradiction.
+
+Now take the graph on the $r$ groups. We may treat its
+components separately, since a saving of four on one would
+suffice for a contradiction. Remove isolated groups and peel
+leaves as follows. Enlarge a leaf by moving into it all rows of
+its neighbour that touch every row of the leaf. The neighbour
+does not become empty by minimality. The remaining partition,
+after removing the enlarged leaf, is still minimum. A saving
+of four there persists by paying three for the enlarged leaf.
+A transversal there extends using an \emph{original} row of
+the leaf avoiding the chosen row of the reduced neighbour.
+The original leaf had no other neighbours.
+
+\newpage
+We may therefore consider a connected component of minimum
+degree at least two. A longest path has at most three edges,
+by the linear forest saving. Such a component has at most
+four vertices. Indeed, if the path has just two edges, its
+ends are adjacent. For a three-edge path $a,b,c,d$, the ends
+have all their neighbours on the path. Either $ad$ is present,
+or both $ac$ and $bd$ are present. In either case there is a
+cycle on the four vertices. In both path lengths an additional
+vertex adjacent to the cycle would yield a longer path.
+
+If the component is a triangle and has no transversal, its
+packing number is two, since no two groups can merge.
+The argument at the start of this proof saves four there.
+
+On a four-cycle all contacts along it must be through a single
+face, say $f$, or Section~3 saves four. All four groups then
+contain a row through $f$ and hence form a complete graph.
+Every edge occurs on a four-cycle with other contacts through
+$f$. It follows that every contact between groups uses $f$.
+At most one group consists entirely of rows through $f$,
+since two such groups would merge. Choose one row missing
+$f$ in every group where possible and any row in the
+remaining group, if present. This is a transversal.
+\end{proof}
+
+\sect{8}{When a full group can change its row}
+Suppose a packing of size $m$ uses one row of a full group
+$W$ and all its other rows avoid the whole group. Call a face
+of $W$ active if some external row contains it. Every row of
+$W$ has at least three active faces. Otherwise, on a row
+with at most two, prescribe all its active faces and cover
+$W$ using three payments inside $W$. Deleting the rows
+covered leaves packing number exactly $m-1$. The row under
+consideration can be added to any residual packing, and
+the other $m-1$ original rows remain. This contradicts
+the test of Section~4. Each face belongs to two rows in $W$,
+so there are at least eight active faces.
+
+\newsec{9}{Proof of Theorem 1}
+Apply Sections~4 and 5 with $g=4$. We use the four-set
+theorem through packing number twenty-three~\cite{prev},
+so $m\ge24$. This earlier bound uses finite computations.
+The deduction from it here is by hand.
+
+If $d=h=4$, use the following direct choice instead of the
+bipartite construction. Take $D$ to be the four vertices of
+degree two in $B$, and take $\U=I$. Then $p=4$, $u\ge10$
+by (1), and $R$ has a transversal by the first paragraph of
+Section~5. In this case we will not use the saving of $2p$.
+
+In all other cases $u>0$ in (3). For $d\le3$ we have
+$|I|>b$. For $d=4$ and $h\ge6$ the same holds. For
+$d=4$ and $h=5$ we have $|I|\ge11$ and the ten copies
+on the right give a vertex cover of size ten. Thus $p\ge3$
+by the blocking condition. If $p=3$, (3) gives
+$u\ge 24-8d+9+h\ge6$, contrary to Lemma~4.
+
+Hence $4\le p\le5$. For $d\le3$ this forces $d=3,p=4$
+and leaves no savings on $R$, so $R$ consists of isolated
+full groups. Two groups of $D$ have avoiding representatives.
+Extend these choices to each of the full groups in $R\cup\U$,
+since they are mutually nonadjacent and two external rows
+can block at most four rows of each. This gives $q-2>m$.
+We are left with $d=4$.
+
+\heading{Four groups in $D$}
+Here $u\ge8$, by (3) with $h\ge5$ or by the direct choice.
+The groups of $R$ admit a transversal, by Lemma~5 since
+$b-2p=3$, or directly. It extends using any one row from
+each member of $\U$, giving $r+u=m$. Section~8 applies to
+every one of these $u$ full groups.
+
+\newpage
+Suppose $t$ groups of $D$ are in tops and $4-t$ are stars.
+Each five-point support of a top meets at most one $W$ of
+$\U$ in four or more points. Disregard these at most $t$
+exceptions. For each remaining $W$, a top supplies at most
+one active face. All contacts with any fixed star use faces
+through a single pair of the star triple. Indeed, if the star
+triple lies in $W$, only that triple can be used, and otherwise
+its two points in $W$ are required. Thus each star supplies
+at most three faces.
+
+Eight faces are impossible if $t\ge3$. When $t=1$ or $2$,
+every star must contribute and their pairs must be distinct,
+since a repeated pair gives at most three faces in total.
+When $t=0$ four distinct pairs are also necessary. If there are
+at most three, enlarge the list to three distinct pairs on $W$
+if necessary. Some point belongs to two of them. The row
+omitting this point has at most one pair left and hence at
+most two active faces. This contradicts Section~8.
+
+Apply Lemma~3 to the pairs from any two fixed stars. There
+are at most five nonexceptional $W$, so $u\le5+t\le7$,
+a contradiction.
+
+\heading{Five groups in $D$}
+There is at most one saving on $R$. In particular it has
+at most one edge and at most one nonfull group, which
+cannot be a star. Include any isolated full groups of $R$
+in $\U$, updating $r,u$ accordingly. They still have no
+contacts with one another or with the remaining $R$.
+
+It is enough to find two avoiding rows of $D$ together with
+a compatible transversal of $R$. These rows can then be
+extended to each member of $\U$, giving
+\[
+                        2+r+u=q-3>m.
+\]
+If $R$ is empty, the choice is immediate by minimality.
+
+\newpage
+If $R$ contains a nonfull group $C$, it has three or four
+rows of a top. Some row of $C$ can be chosen with two
+avoiding rows of $D$. Otherwise, for each row of $C$ the
+rows of $D$ avoiding it form a clique. The rows of $D$
+touching all of $C$ lie in its supporting top since an outside
+row can touch at most two of its rows. They can be added
+to $C$. Thus $C$ and the five groups of $D$ can be covered
+by at most $1+|C|\le5$ cliques. Resolving any overlaps
+arbitrarily contradicts minimality. This settles a single
+remaining group.
+
+\heading{An edge between two full groups}
+Their supports meet in exactly three points $f$. Choose
+two avoiding rows from $D$. In either full group exactly
+three rows do not contain $f$. If one group receives at most one
+contacting row from our choices, it retains an available
+row missing $f$, and the other retains an available row.
+If both choices touch both groups, each uses at least two
+points of $f$, by counting to three in each support. In either group such a choice can eliminate
+at most one of the three rows missing $f$. Thus a compatible
+transversal exists here as well.
+
+\heading{An edge between a full group and $C$}
+Their supports cannot meet in four points. In that case the
+four triples on those points cover both groups and save two.
+So their intersection is a triple $f$. If $|C|=3$ or $f$
+hits two rows of $C$, the full group can prescribe $f$ and
+the remaining rows of $C$ cost one. This again saves two.
+Hence $C$ has four rows, three of them missing $f$.
+
+Choose a row of $C$ with two rows of $D$ as above. If the
+full group has an available row missing $f$, we are done.
+Otherwise both chosen rows of $D$ touch it, and at least one
+does not touch $C$, by the same two-support argument.
+The other cannot hit all of $C$, so hits at most two of its
+rows. Reselect an available row of $C$ missing $f$ and
+complete the choice. This proves Theorem~1.
+\hfill$\square$
+
+\newsec{10}{Bounding the number of groups}
+We return to arbitrary $g\ge1$ and the construction of
+Sections~4 and 5, with $p$ groups of $D$. Fix any maximum
+packing. At most $4p$ groups $W$ of $\U$ are touched by
+its rows in $D$, as each row has four faces and distinct $W$
+share no face. Every other $W$ has to be represented, and
+its representative can be replaced by any of its rows.
+Thus Section~8 applies to these remaining groups.
+
+Write $p=s+t$ for the numbers of stars and groups in tops,
+respectively. At most $10t$ members of $\U$ meet the supports
+of these tops in at least three points since a triple belongs
+to at most one $W$. Consider the groups left after both
+exclusions. All their contacts are with stars.
+
+Form a graph $L$ on the ground points by including all pairs
+of each of the $s$ star triples. Write $a_x$ for its degrees, so
+$\sum_x a_x\le6s$. For every remaining $W$ each four-subset
+of $W$ has at least three triples containing an edge of $L[W]$.
+In particular its four points carry at least two edges.
+
+\heading{Three centres}
+At least three points of $W$ have degree at least two in
+$L[W]$. Otherwise set aside two points containing all those
+of degree at least two. The other three have degree at most
+one. If two of the three are joined, deleting a suitable one
+of the two set-aside points leaves at most this single edge.
+If no two are joined, each set-aside point needs two neighbours
+among the three, by deleting the other. The required four
+incidences are impossible.
+
+Count pairs $(x,W)$ where $x$ is one of these centres.
+For a fixed $x$, two neighbours in $L[W]$ determine a triple
+with $x$ that cannot occur again. Also $W$ has an edge of
+$L$ avoiding $x$, and that edge together with $x$ determines
+another such triple. Thus the count at $x$ is bounded by
+both $\binom{a_x}{2}$ and $3s$.
+
+The second bound uses the whole list of at most $3s$ edges
+of $L$. In both counts it is the intersection bound between
+different members of $\U$ that makes the triples distinct.
+
+\newsec{11}{Compressing the ground set}
+Taking geometric means and counting the three centres gives
+\[
+ u\le4p+10t+\frac13\sum_x a_x\sqrt{3s/2}
+      \le4p+10t+\sqrt6\,s^{3/2}.
+\]
+By (1) and (3), $q\le u+3b-h-2p\le u+3b-3p$.
+Since $s+t=p$, the maximum of $10t+\sqrt6\,s^{3/2}$
+is attained at an endpoint by convexity. With $p\le b/2$,
+\[
+ q\le 3b+p+\max\{10p,\sqrt6\,p^{3/2}\}
+   \le \frac72 b+\max\{5b,\tfrac{\sqrt3}{2}b^{3/2}\}.
+\]
+As $b\le b_g$, this gives $q\le Q_g$.
+
+Take the union $S$ of the supporting five-sets and the common
+triples of all groups in the partition. Every row using a point
+$z$ outside $S$ is of the form $H+z$ for a star triple $H$.
+Make the bipartite graph of these incidences $Hz$. Take a
+maximum matching and a minimum vertex cover, consisting
+of triples $A$ on the left and points $Z$ on the right.
+Retain all rows on $S$ and those with a matched outside point.
+This retains every point of $Z$. Each $H\in A$ has a distinct
+matched point $z_H$ outside $Z$.
+
+Any packing transfers to the retained family. Replace each
+row $H+z$ with $z$ outside both $S$ and $Z$ by $H+z_H$.
+The new rows use different triples and distinct outside points.
+They can touch unchanged rows only through $H$, as before.
+Thus the packing number is preserved.
+
+Conversely, from a cover of the retained family delete payments
+using points outside $S\cup Z$. Add each $H\in A$ not already
+paid. For every such addition a distinct payment has been
+deleted on $H+z_H$. This covers the original family without
+increasing cost. Its restriction therefore remains a counterexample
+with no larger gap. Each star contributes at most four points
+and each other group five, proving Theorem~2.
+\hfill$\square$
+
+\newsec{12}{Examples and verification}
+The covering gap can be arbitrarily large, even for connected
+contact graphs arising from triple systems. Take $j$ disjoint
+five-cycles and a new point $v$ joined to one point of each.
+Add at least one leaf at $v$ and $w$ paths of length two
+starting at $v$, all with fresh points. Call the resulting
+triangle-free graph $J$. Adjoin a fixed pair of new points
+to each edge of $J$ to obtain the rows.
+
+These are exactly the tetrahedra on their triple shadow.
+Every triple of the shadow uses a point of the fixed pair,
+so every tetrahedron needs both, and then needs an edge
+of $J$. Contact is incidence of edges of $J$. Pairwise
+incident edges of a triangle-free graph have a common vertex.
+Thus $q$ is the vertex cover number of $J$ and $m$ its
+matching number. We get
+\[
+             q=3j+1+w,\qquad m=2j+1+w,\qquad d=j.
+\]
+Indeed each cycle requires three cover vertices and supplies
+two matching edges. The outer edges of the paths and a
+leaf edge at $v$ give the rest of the lower bounds. Taking
+$v$ in the cover or counting at most one matching edge at
+$v$ gives the respective upper bounds. The choice $j=4$
+illustrates the endpoint of Theorem~1 for unbounded $m$
+and unbounded face multiplicity.
+
+\heading{Verification}
+The argument for Theorem~1 uses the earlier twenty-three
+bound~\cite{prev}. Theorem~2 is independent of it. The article,
+source, finite local checks, expected counts and reproduction
+instructions are available at
+\begin{center}\small\repo\end{center}
+The checks test individual steps of the written argument.
+
+\heading{AI use}
+Javi Lopez directed the work and used OpenAI Codex (GPT-6)
+extensively in developing the proofs, finding and testing
+examples, writing the programs and preparing the article.
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erdős Problems, problem 719}.
+\bibitem{link} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{gap} A. Gyárfás, A. Sebő and N. Trotignon.
+\href{https://arxiv.org/abs/1108.3444}{The chromatic gap and its extremes}.
+Journal of Combinatorial Theory, Series B \textbf{102} (2012), 1155--1178.
+\bibitem{jo} S. F. Jørgensen.
+\href{https://arxiv.org/abs/2502.15019}{On the clique covering numbers of Johnson graphs}.
+arXiv:2502.15019.
+\bibitem{prev} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-twenty-three/blob/1cdd2979f1fab9fd198f8cba680d5607010e5f8e/paper.pdf}{Conflicts of private replacements and twenty-three four-sets}.
+18 December 2026. \href{https://github.com/Javilop/erdos-719-twenty-three/tree/1cdd2979f1fab9fd198f8cba680d5607010e5f8e}{Supporting files at revision \texttt{1cdd297}.}
+\end{thebibliography}
+\endgroup
+\end{document}

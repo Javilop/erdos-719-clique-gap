@@ -1,0 +1,17 @@
+Requested face pairs, passing local pair graphs: 45 693
+Extension patterns at an edge of two tops: 3036
+Pair projections by intersection size: 3 5 4 1
+Three neighbours by number of stars and projection bound:
+[((0, 0), 62), ((0, 1), 53), ((0, 2), 18), ((0, 3), 1), ((1, 0), 21), ((1, 1), 21), ((1, 2), 27), ((1, 3), 6), ((2, 0), 5), ((2, 1), 8), ((2, 2), 23), ((2, 3), 9), ((3, 0), 1), ((3, 1), 2), ((3, 2), 15), ((3, 3), 9), ((3, 4), 2)]
+Graph cores of orders 3, 4, 5 and 6: 1 10 253 12058
+Rows before and after compression: tests, strict reductions: 2636 1008
+Examples: families, total rows: 108 5814
+Gap branch checks: 95
+Q(5), point bound: 119 595
+Rejected: foreign row
+Rejected: repeated face
+Rejected: face order
+Rejected: uncovered
+Rejected: witness gap
+Rejected: projection
+Rejected: retained parameters
