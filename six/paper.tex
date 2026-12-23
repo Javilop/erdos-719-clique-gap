@@ -1,0 +1,598 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Triple covers at clique gap six},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-719-clique-gap/tree/main/six}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 719\quad / \quad EXTREMAL COMBINATORICS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Triple covers at clique gap six}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper and supporting files on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\linespread{1.05}\setlength{\parskip}{2pt plus 1pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rc}{\mathop{\rm ex}\nolimits_3}
+\newcommand{\sub}[1]{\par\medskip\noindent{\color{teal}\bfseries #1}\enspace}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Triple covers at clique gap six\par}
+\medskip
+{\large Javi Lopez}\qquad 23 December 2026\\[4pt]
+{\small\href{\repo}{\texttt{github.com/Javilop/erdos-719-clique-gap} \quad / \quad \texttt{six}}}
+\end{center}
+
+\begin{abstract}
+Let $m$ be the packing number of a family of four-sets, where a triple
+may occur at most once in the packing. If the family can be partitioned
+into $m+6$ or fewer cliques for intersection in a triple, then $3m$
+triples suffice to cover it. The previous gap bound was four.
+We rotate paths in a graph of cliques and count the pairs supplied by
+the stars of the partition. We then pass to a smaller obstruction
+without imposing any condition on its gap. A weighted estimate
+for its vertex links rules it out. The path argument also gives a
+smaller finite reduction for every prescribed gap.
+\end{abstract}
+
+\section{The covering inequality}
+
+All families are finite and have distinct members. A \emph{row} is a
+four-set and its \emph{faces} are its four triples. Two rows touch if they
+have a common face. Write $m$ for the largest number of pairwise
+nontouching rows, $q$ for the fewest groups partitioning the family
+into cliques of the touching graph, and $\tau$ for the fewest faces
+covering the rows by inclusion. In particular $m\le q$.
+
+\begin{theorem}\label{main}
+For every family $\F$ of four-sets,
+\[
+                          q-m\le6\quad\Longrightarrow\quad \tau\le3m.
+\]
+\end{theorem}
+It suffices to exhibit a packing of size $a$ and a partition into at most
+$a+6$ cliques. Neither witness needs to be optimal. The bound concerns
+the true packing number $m$. The unrestricted inequality is the rank-four
+case of a question of Aharoni and Zerbib~\cite{az}. Our previous
+result~\cite{old} gave the assertion through gap four.
+
+\sub{Application to Erd\H os--Sauer.}
+Let $\F$ consist of the vertex sets of \emph{all} tetrahedra in a simple
+triple system $G$ on $n$ vertices. Deleting a face cover leaves a
+tetrahedron-free system. Using the packed tetrahedra as parts and the
+remaining triples singly gives a decomposition into
+\[
+           |G|-3m\ \le\ |G|-\tau\ \le\ \rc(n,K_4^{(3)})
+\]
+parts whenever $q-m\le6$. This gives a sufficient condition for the
+rank-three case of Erd\H os problem~719~\cite{bloom}. No bound on the gap
+for all systems is assumed or proved.
+
+\newpage
+\section{Rotating a path forest}
+
+Suppose Theorem~\ref{main} fails. Choose a counterexample of least
+packing number $m$ among those with $d=q-m\le6$. Fix a partition into
+$q$ cliques. A group with a common triple is a \emph{star}, and that
+triple is its anchor. Choose one anchor for each star. All other groups
+are \emph{tops} on five points. Indeed, two rows in a clique have the
+form $H+x,H+y$ with $|H|=3$. Any row missing part of $H$ must contain
+$x,y$ and two points of $H$. This rules out every further row $H+z$
+with $z\notin H\cup\{x,y\}$. A top is full if it contains all five rows.
+
+\sub{Prices.}
+A top costs at most three faces, even if we prescribe two of them
+in advance. Label rows by the point omitted and faces by the two points
+omitted. A face then covers the vertices of an edge of $K_5$. Two
+distinct edges cover at least three vertices, leaving at most two for
+a last edge. With fewer prescriptions one may first add arbitrary edges.
+A nonfull top costs at most two if no face is prescribed. Each star
+costs one. Since $\tau>3m$, at most $b=3d-1\le17$ can be saved from $3q$.
+
+\sub{The forest.}
+Let $s$ count the stars. On the tops alone join two groups if they
+have touching rows. Take a linear forest on all these vertices, allowing
+isolates. Maximize its edge count $\ell$, then minimize the number $H$
+of vertices of degree two, then maximize the number $i$ of nonfull
+isolates. Prescribe a shared face along each edge. This saves at least
+one unit per edge, even if prescriptions repeat. In path order, each
+new group after the first needs at most two additional faces, since
+its incoming face has already been bought. In particular
+\[
+                            2s+\ell+i\le b .
+\]
+
+\sub{Moving an isolate.}
+Any neighbour $v$ of an isolated full top $u_0$ has forest degree two,
+or we could add an edge. Both forest neighbours of $v$ are leaves.
+Otherwise replacing an edge from $v$ to a degree-two neighbour by
+$vu_0$ decreases $H$. Both leaves are full, since freeing a nonfull
+one by this swap increases $i$. Swapping either leaf for $u_0$
+preserves all three optima and the set of degree-two vertices.
+
+Let $U$ be the set of full tops isolated in some forest reachable by
+these swaps. Write $u=|U|$ and call the $p$ neighbours of $U$
+\emph{centres}. They are fixed degree-two vertices, so $U$ is independent.
+The supports of distinct members of $U$ thus meet in at most two points.
+
+Each centre sits initially between two leaves of $U$. Indeed, reach
+a forest with an isolated neighbour of this centre, stopping just
+before any earlier swap at the centre itself. Its two original edges
+are still present and either leaf can now be freed. Conversely only
+such leaves can be freed, since the first change of any leaf edge
+occurs at a centre. The initial isolates therefore number $u-2p+i$.
+Since the number of nonisolates is $2\ell-H$ and $H\ge p$,
+\begin{equation}\label{forest}
+             s+p\le8,\qquad
+             q=s+2\ell-H+u-2p+i\le34-3s-3p+u.
+\end{equation}
+\newpage
+\section{How a full support is reached}
+
+For a five-point support $W$ of $U$, call an edge of its $K_5$
+\emph{active} if its corresponding triple lies in a row of some other
+group. Count incidences of such triples with supplying tops, once
+per triple and top. Write $j=j(W)$ for their number and $J$ for the
+sum over $U$. Only centres supply them. Each centre has at most ten
+triples, each belonging to at most one $W$. Therefore $J\le10p$.
+
+\sub{If there are no stars.}
+Some maximum packing avoids the full group on $W$. Indeed, deleting
+the group drops $q$ by at least one and $m$ by at most one. A drop in
+$m$ allows us to use minimality on the remainder and buy three faces
+for the deleted group, a contradiction. Each row of the avoiding
+packing touches at most two rows of $W$, since it is not wholly in
+$W$. All five must be touched or the packing extends. Thus $j\ge3$,
+so $3u\le10p$ when $s=0$.
+
+\sub{If there is a star.}
+Delete the rows on a star anchor, then the rows on an arbitrary face,
+then the rows on a second arbitrary face. At every step the clique count
+is at most $q-1$. Each batch is a clique, so at the first drop in
+packing number it becomes $m-1$. Minimality and the at most three
+purchases contradict $\tau>3m$. Thus \emph{any two faces can be avoided
+simultaneously by a maximum packing}. In particular deleting all rows
+on any three faces costs at most one packing member.
+
+Every vertex of $K_5$ on $W$ now has active degree at least three. If
+$v$ has at most two active edges, choose two edges at $v$ including
+all its active ones, and the edge between the remaining vertices.
+These three faces cover the full group. Every surviving row avoids
+the row omitting $v$, since any contact with it from outside the group
+uses one of the chosen active edges. A packing of survivors can thus
+be extended by that row. The remaining packing number is exactly
+$m-1$ and the clique count at most $q-1$, a contradiction as before.
+
+\sub{The pairs chosen by stars.}
+A supplying star has an anchor meeting $W$ in at least two points.
+Choose a pair in this intersection. Every triple supplied by the
+star to $W$ contains the chosen pair. Indeed, if the whole anchor is
+in $W$, it is the only triple supplied, as no external row lies
+wholly in $W$. Write $F_W$ for the graph of distinct chosen pairs,
+$k=|E(F_W)|$. The active edges lie in the $k$ triangles complementary
+to these pairs, together with the $j$ top contributions. In particular
+there are at least eight active edges and $j\ge8-3k$. If $s=1$, this
+gives $5u\le10p$.
+
+Give each unordered pair of edges of $F_W$ weight one if they meet
+and two if they are disjoint. Denote the sum of weights by $D(W)$.
+For each chosen pair retain a representative supplying star.
+
+Fix two stars with anchors $B,C$ and one choice $P\subset B$.
+Supports containing $P$ have disjoint remainders outside $P$.
+If $P\cap C=\varnothing$, at most one remainder contains two points
+of $C$, costing at most two. If $|P\cap C|=1$, the charge is the
+number of points of the chosen $C$-pair outside $P$, again at most
+two in total. If $P\subset C$, a distinct pair uses the remaining
+point of $C$, at most once. Summing over the three choices gives
+\begin{equation}\label{D}
+                         \sum_W D(W)\le6\binom{s}{2}.
+\end{equation}
+\newpage
+\section{Counting at the anchor points}
+
+For $s\ge1$ put $r_x$ equal to the number of star anchors containing $x$.
+If $x$ has degree at least two in $F_W$, charge it $\max(0,2-j)$.
+Let $A(W)$ be the sum of these charges.
+
+\begin{lemma}\label{charges}
+For $W$ in $U$ one has
+\[
+           2j+D(W)\ge6,\qquad
+           2D(W)+A(W)+14j\ge24 .
+\]
+Over all such $W$, one has
+\[
+ \sum_W A(W)\le \sum_{x:r_x>0}
+                   \min\{4r_x(r_x-1),\,3(s-r_x)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+For the global estimate fix $x$. Two incident pairs come from
+distinct stars through $x$, with at most two choices of the other
+endpoint per star. The three resulting points belong to at most one
+$W$, giving at most $4\binom{r_x}{2}$ occurrences of $x$ with degree
+at least two. Each costs at most two.
+
+At least $3-j$ active edges at $x$ must come from stars. A star
+through $x$ supplies none of them, since such an edge represents a
+triple \emph{omitting} $x$. A single chosen pair accounts for at most
+two incident edges. When $j=0$ we need two distinct pairs from
+stars avoiding $x$, and when $j=1$ we need one. Charge actual
+suppliers here, even when another representative was retained for
+a repeated pair. Each pair together with $x$ lies on at most one
+$W$, giving the other bound $3(s-r_x)$.
+
+For the local assertions abbreviate $D=D(W)$ and $A=A(W)$.
+If $k\le1$ use $j\ge8-3k$. If $k=2$ then $j\ge2$, and intersecting
+pairs require $j\ge3$ since neither complementary triangle meets
+their common vertex.
+
+For $k=3$ we have $j\ge1$. Otherwise every vertex would belong to at
+least two complementary triangles, requiring ten memberships among
+nine. For $j=1$, the three pairs cannot form a star, by looking at
+its centre. They cannot form a triangle either. Each point of that
+triangle belongs to only one complementary triangle, so the sole
+additional edge would have to meet three points. A path of length
+three gives $D=4$ and $A=2$. A path of length two together with a
+disjoint edge gives $D=5$. These exhaust the choices.
+
+For $k\ge4$ we have $D\ge6$, leaving only $j=0$ to consider.
+Every degree in $F_W$ is at most $k-2$ by the membership argument.
+At least three vertices have degree at least two, since
+$2(k-2)+3<2k$. Hence $A\ge6$. For $k\ge5$ also $D\ge10$.
+For $k=4$ all degrees are at most two. If $h$ vertices have
+degree two, then $D=12-h$ and $A=2h$. Both required inequalities follow.
+\end{proof}
+
+Summing the first bound gives $6u\le20p+6\binom{s}{2}$.
+For $s=6,7$ the minimum in the lemma is at most $4r_x$, and
+for $s=8$ at most $5r_x$, by checking $r_x=1,2$ and $r_x\ge3$.
+Since $\sum r_x=3s$, summing the second bound using~\eqref{D} gives
+\[
+ 24u\le140p+
+ \begin{cases}
+ 252& s=6,\\
+ 336& s=7,\\
+ 456& s=8 .
+ \end{cases}
+\]
+\newpage
+\section{Two different choices of an obstruction}
+
+Substitution into~\eqref{forest} yields precisely the alternatives
+we need. The last column records when a contact between two tops
+is guaranteed. A positive $p$ suffices for such a contact.
+\[
+\begin{array}{c c c}
+\toprule
+ \text{Stars}& \text{Upper bound on }q & \text{Contact guaranteed if}\\
+\midrule
+ 0&36&q=36\\
+ 1,\ldots,6&31&s=6,\ q=31\\
+ 7,8&29&\text{not needed}\\
+\bottomrule
+\end{array}
+\]
+Indeed at $s=0$ we have $q\le34+p/3$, and at $s=1$ we have
+$q\le31-p$. For $2\le s\le6$ use
+\[
+           q\le 34-3s+\binom{s}{2}+\frac{8-s}{3}.
+\]
+The right side is at most $31+2/3$. For $s=6,p=0$ the additional
+bound $24u\le252$ gives $q\le26$. Finally $s=7$ allows $p=0,1$,
+giving $q\le27,29$ respectively. At $s=8$ we have $p=0$ and $u\le19$.
+
+\sub{Passing to a subfamily.}
+Among the subfamilies of $\F$ violating the covering inequality, now
+choose $\B$ of least packing number \emph{without} a gap constraint.
+It need not be $\F$. We keep $s$ and $q$ from the original partition,
+even for groups that become empty. This allows us to use both the
+upper bounds just proved and reductions that might increase the gap.
+
+Write $n$ for the size of the union of $\B$ and $M=|\B|$. At each
+point $v$ of this union let $L_v$ consist of the triples obtained
+by removing $v$ from rows through $v$. Let $t_v$ be its covering
+number by pairs and put $T=\sum_v t_v$. Then
+\begin{equation}\label{topbill}
+       M\le5q+(n-8)s,\qquad T\le10q+(n-10)s .
+\end{equation}
+Indeed a star has at most $n-3$ surviving rows and contributes at
+most one pair in each link. A top contributes at most five rows
+and uses at most two pairs at each of its five points, since two
+disjoint pairs cover every triple on four points.
+
+\sub{A saving at one contact.}
+If any two original tops touch, subtract three from the upper bound
+on $T$. Choose a common triple. At each of its three points we can
+use the pair of the other points in both links and complete the two
+covers by one further pair each. This costs three instead of four.
+The argument uses complete tops on their original supports. Passing
+to fewer rows or discarding points outside the union of $\B$ preserves
+the upper bound.
+
+We next show that any obstruction of the second kind has sufficiently
+expensive links to contradict these estimates.
+\newpage
+\section{A lower bound for each link}
+
+\begin{lemma}\label{mass}
+Fix a link $L=L_v$ of $\B$, with $a$ active points, $l$ triples,
+pair packing number $p$ and pair covering number $t$. Here $p$ is
+local to the link and no longer counts centres. Then
+\[
+  a\ge11,\qquad
+  \begin{aligned}
+  l&\ge68 && (a\le12),\\
+  l+2t&\ge106 && (a\le13),\\
+  l+3t&\ge120 && (\text{all }a).
+  \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+A packing of triples here has no repeated pair. We spell out the inputs
+from~\cite{nine,table}. For any maximum packing $P$ of $L$, removing
+its triples leaves pair covering number at least $2p+1$. Otherwise
+buy a pair cover lifted by $v$ and the $p$ triples themselves. Every
+surviving row avoids $v$ and contains none of those triples. Its
+packing can be combined with the lifts of $P$. The residual packing
+number is thus at most $\nu(\B)-p$, where $\nu$ denotes packing
+number. Since $p>0$, minimality gives a total cost of at most
+$3p+3(\nu(\B)-p)$, impossible. This is the link reduction
+of~\cite{davis}.
+
+Thus $t\ge2p+1$. By the ordinary pair-cover bound through nine
+in~\cite[Theorem 1]{nine}, $p\ge10$. A balanced bipartition of ten
+points covers all triples by the twenty pairs internal to its parts,
+so $a\ge11$.
+
+\sub{Scope of the earlier computation.}
+We use Lemmas 3, 4 and 6 of~\cite{table}. That paper introduces the
+reductions for packing number twenty or twenty-one. The local
+arguments used here work for every packing number. To check this,
+let $Q$ be the graph of pairs occurring in $L$, with $e$ edges.
+For a point $w$ in $Q$ put $x=\deg_Q(w)$ and let $G$ have edges
+$yz$ whenever $wyz\in L$, on its $x$ active points. Put $g=|E(G)|$.
+
+A reduction of size $j\ge1$ in a graph consists of $j$ disjoint
+edges and at most $j$ points meeting every other edge incident to
+their endpoints. There is none in $G$. For each matched $yz$,
+buy $vyz$ and $wyz$, and for each covering point $z$ buy $vwz$.
+All contacts with the $j$ packed rows $vwyz$ are covered, reducing
+the packing number by at least $j$ at cost at most $3j$.
+
+Put $k=p-9$. If $I$ is a maximal matching in $G$ of size $h\ge k-1$
+and $G\mathbin{\backslash} I$ has a vertex cover of size at most $h+2$,
+its lifts through $w$ extend to a maximum packing $P$ of $L$. Otherwise
+the triples avoiding all contacts with the lifts have packing number
+at most $p-h-1\le9$. Using the matched pairs, $w$ paired with the
+covering points and~\cite{nine} on the rest costs at most
+$h+(h+2)+2(p-h-1)=2p$ pairs.
+\newpage
+By maximality the graph at $w$ after deleting $P$ is precisely
+$G\mathbin{\backslash} I$. A reduction there of size $j\ge k$ covers
+all contacts of the corresponding triples for $2j$ pairs, leaving
+packing number at most $p-j\le9$. This contradicts the lower bound
+after deletion. An edge at a leaf is itself a reduction, so $g\ge x$.
+For $p=10$ every single triple extends to a maximum packing, since
+otherwise its three pairs and at most $2\cdot8$ others cover $L$.
+A vertex of degree two in $G$ would therefore give a leaf after
+deleting a packing containing one of its two incident edges.
+Hence $2g\ge3x$ when $p=10$.
+
+These are the hypotheses for the graph table. In particular $x\ge5$
+as in~\cite[Section 4]{table}. Its Lemma 6, which uses only these
+restrictions and the link inequalities, gives $l\ge68$ for $a\le12$.
+At $a=13$ it gives $l\ge64$ for $p\le12$ and $l\ge53$ otherwise.
+This proves all assertions for $a\le13$, using $t\ge27$ if $p\ge13$.
+
+\sub{Large links.}
+Suppose $a\ge14$. A maximum matching in $Q$ has size at least five.
+If its size $h$ were at most four, the $a-2h$ unmatched vertices
+would be independent. Each matching edge receives at most $a-2h$
+edges from them, since neighbours at both ends must be a single
+common neighbour to prevent augmentation. The minimum degree five
+contradicts $h\le4$. Randomly separate the endpoints of five
+disjoint edges, with independent choices of orientation, and place the
+other points independently with equal probabilities in the two parts.
+The internal pairs cover $L$, so $e\ge2t+5$.
+
+For $5\le x\le11$, Lemma 4 of~\cite{table} gives $g\ge2x$ when
+$p\le11$ and $g\ge2x-2$ when $p\le12$. For $x=12$ the corresponding
+bounds we use are $g\ge24$ when $p=10$ and $g\ge21$ when $p\le12$.
+With $g\ge x$ and the stronger degree bound for $p=10$ this gives
+\[
+\begin{array}{c c c c}
+\toprule
+p & \text{at a point of }Q & \text{after summing} & \text{consequence}\\
+\midrule
+10 & 9g\ge11x+35 & 27l\ge22e+35a & l\ge57\\
+11 & 8g\ge3x+65 & 24l\ge6e+65a & l\ge51\\
+12 & 8g\ge5x+39 & 24l\ge10e+39a & l\ge46\\
+\bottomrule
+\end{array}
+\]
+For $x\ge13$ the second column follows directly from the degree
+bounds, using $g\ge20$ at $p=10,x=13$. The sums use
+$\sum x=2e$ and $\sum g=3l$. The last column uses $e\ge47,51,55$
+respectively. For $p\ge13$ we have $3l\ge2e\ge118$.
+In all cases $l+3t\ge120$.
+\end{proof}
+\newpage
+\section{Completing the argument}
+
+Since $a\ge11$ we have $n\ge12$. Each row occurs in four links.
+Summing Lemma~\ref{mass} gives
+\[
+  4M\ge68n\quad (n\le13),\qquad
+  4M+2T\ge106n\quad(n=14),\qquad
+  4M+3T\ge120n\quad(n\ge15).
+\]
+On the other hand, the bounds of Section~5 yield, for $n\ge14$,
+\[
+\begin{array}{c c c}
+\toprule
+s & M\text{ at most}& T\text{ at most}\\
+\midrule
+0 &180&357\\
+1,\ldots,6 &155+6(n-8)&307+6(n-10)\\
+7,8 &145+8(n-8)&290+8(n-10)\\
+\bottomrule
+\end{array}
+\]
+The bounds on $M$ apply also at $n=12,13$. In the middle row the
+saving of three for $T$ follows from a contact at $s=6,q=31$.
+Otherwise we have either one fewer group or one fewer star in the
+upper bound~\eqref{topbill}, saving at least three. In the first row
+use the contact when $q=36$.
+
+At $n=12,13$ we have $M\le185$ and $4M<68n$. At $n=14$ the upper
+bounds on $4M+2T$ fall short by $50,58,68$ in the three rows.
+At $n=15$ the respective upper bounds on $4M+3T$ are $1791,1799,1794$,
+all strictly below $1800$. Each increases by at most $56$ per further
+point, whereas the required lower bound increases by $120$.
+This contradicts the existence of $\B$ and proves Theorem~\ref{main}.
+\hfill$\square$
+
+\sub{A second consequence.}
+The last argument also applies if the original partition into tops
+and stars is given directly and is not minimal. No forest is then
+needed. For instance, any family whose rows are contained in the
+four-subsets of at most 36 five-point sets satisfies $\tau\le3m$.
+Assign each row to one such support. If two assigned groups touch,
+use the first row of the table above, regarding even singleton
+groups as parts of complete tops. Otherwise one row per nonempty
+group is already a packing and each group costs at most three.
+
+\sub{Why the two minimality conditions matter.}
+In the first family, deleting faces can increase the gap. The purchases
+in Sections~2--3 were arranged so the first drop in packing number
+was accompanied by a drop in clique count. In the second family
+we use a point link with a possibly much larger drop in packing
+number. The original partition survives only as an upper bound on
+two sums. In particular we never assume that the gap of $\B$ is at
+most six.
+\newpage
+\section{A smaller finite reduction at every gap}
+
+The first choice of counterexample also yields a separate result.
+It uses none of the graph tables in Section~6.
+
+\begin{theorem}\label{general}
+Let $g\ge1$ be an integer and put $b_g=3g-1$. Define
+\[
+ R_g=\left\lfloor
+       \max\left\{\frac{14}{3}b_g,\,
+       \frac{b_g}{2}+\sqrt{\frac38}\,b_g^{3/2}\right\}
+     \right\rfloor .
+\]
+If there exists a four-set family with $q-m\le g$ and $\tau>3m$,
+then there is such a family with $q\le R_g$ on at most $5R_g$ points.
+\end{theorem}
+
+\begin{proof}
+Minimize $m$ under the two hypotheses. Repeat Sections~2--4 with
+$b=3(q-m)-1\le b_g$. Before replacing $b$ by 17 the forest gives
+\[
+                  2(s+p)\le b,\qquad
+                  q\le 2b-3s-3p+u.
+\]
+At $s=0$ we have $3u\le10p$. For $s\ge1$ the proof of
+Lemma~\ref{charges} gives $A(W)+5j\ge6$. At $j=0$ there
+are at least three vertices of degree at least two in $F_W$.
+At $j=1$ we have $k\ge3$, so at least one such vertex exists.
+Larger $j$ suffice on their own. Now
+\[
+ \sum_W A(W)
+ \le\sum_{x:r_x>0}\sqrt{4r_x(r_x-1)\,3(s-r_x)}
+ \le\sqrt{12s}\sum_x r_x=6\sqrt3\,s^{3/2}.
+\]
+Thus $u\le\sqrt3\,s^{3/2}+25p/3$, valid also at $s=0$.
+Substitution gives
+\[
+  q\le2b+\sqrt3\,s^{3/2}-3s+\tfrac{16}{3}p.
+\]
+Put $p=b/2-s$ on the right. By convexity in $s$ the maximum is
+at $0$ or $b/2$, giving $q\le R_g$.
+
+\sub{Ground set.}
+For completeness we give the compression from~\cite[Section 11]{old}.
+Let $S$ contain just the top supports and star anchors. Each row
+using a point $z$ outside $S$ is $H+z$ for a star anchor $H$.
+Form the bipartite graph of these incidences. Choose a maximum
+matching and, by K\H onig's theorem, a vertex cover $A\cup Z$ of
+the same size, with anchors $A$ and outside points $Z$. Each matched
+edge uses exactly one cover vertex and all cover vertices are matched.
+Keep the rows inside $S$ and those with a matched outside point.
+
+In any packing replace all rows $H+z$ with $z$ outside $S\cup Z$
+by $H+z_H$, using the matched point of $H\in A$. The new points
+are distinct and outside $S\cup Z$. Any contact with an unchanged
+row would use $H$ and would already have occurred. Distinct
+changed rows have distinct anchors. Thus $m$ is preserved.
+
+From any cover of the retained family delete the triples outside
+$\binom{S\cup Z}{3}$. Add each anchor in $A$ not yet bought.
+Each addition costs a distinct deleted triple, by testing $H+z_H$.
+This covers all original rows, so $\tau$ is preserved as well.
+Restriction cannot increase $q$. There are at most $5(q-s)+4s$
+points, proving the result.
+\end{proof}
+\newpage
+\section{Proof and verification scope}
+
+Theorem~\ref{general} uses only the written argument. The proof of
+Theorem~\ref{main} is written, with the following external finite inputs.
+The pair-cover theorem for triples of packing number at most nine
+is~\cite[Theorem 1]{nine}. The table of lower bounds for the graph links
+is~\cite[Lemma 4]{table}. Its use for small links includes the cut
+and matching arguments of Lemmas 5 and 6 there. The links below pin
+the cited versions and their reproduction material.
+The proof here does not call the later SAT calculations through
+packing number twenty-three used in~\cite{old}.
+
+The \href{\repo}{GitHub directory for this paper} contains the PDF,
+its source, a finite checker and Lean 4 files. The checker enumerates
+the pair patterns on five points, tests the numerical bounds and
+includes negative controls. The Lean statements verify the arithmetic
+of the graph-link estimates, the local charges from their case
+inequalities, the forest ranges and the final contradiction from the
+stated bounds. They do not formalize the construction of the forest,
+the combinatorial reductions or the external computations.
+
+\sub{Acknowledgement.}
+Javi Lopez directed this work and used OpenAI Codex (GPT-6)
+extensively for the research, proof development, checking, software
+and writing.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{6pt}
+\bibitem{az} R. Aharoni and S. Zerbib.
+\href{https://arxiv.org/abs/1611.07497}{A generalization of Tuza's conjecture}.
+arXiv:1611.07497.
+\bibitem{bloom} T. F. Bloom (ed.).
+\href{https://www.erdosproblems.com/719}{Erd\H os Problems, problem 719}.
+\bibitem{davis} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erd\H os--Sauer}, 12 December 2026.
+See also
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/EXCHANGES.md}{Two reductions for the exact Erd\H os--Sauer problem}.
+\bibitem{nine} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets}.
+\href{https://github.com/Javilop/erdos-719-link-covers/tree/6929656f4423321bcf5b69bb7e81b2a28060f6a1}{Files at \texttt{6929656}}.
+\bibitem{table} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-fourteen-vertices/blob/b7072efdcd9248149d115a23e9cab6c6e18857bc/paper.pdf}{The Erd\H os--Sauer bound through fourteen vertices in rank three}.
+\href{https://github.com/Javilop/erdos-719-fourteen-vertices/tree/b7072efdcd9248149d115a23e9cab6c6e18857bc}{Files at \texttt{b7072ef}}.
+\bibitem{old} J. Lopez.
+\href{https://github.com/Javilop/erdos-719-clique-gap/blob/72cb7cf00a78b7f89879d1e5be9eb4014b78b440/paper.pdf}{Four-set covers at small clique covering gap}.
+\href{https://github.com/Javilop/erdos-719-clique-gap/tree/72cb7cf00a78b7f89879d1e5be9eb4014b78b440}{Files at \texttt{72cb7cf}}.
+\end{thebibliography}
+\end{document}

@@ -1,10 +1,13 @@
 # Four-set covers at small clique covering gap
 
+**23 December 2026.** [Triple covers at clique gap six](six/paper.pdf) extends the bound from four to six and gives a smaller finite reduction at every gap. [Proof guide and verification scope](six/README.md) · [Lean arithmetic and public checks](https://github.com/Javilop/erdos-719-clique-gap/actions/workflows/six.yml). The original paper and code remain at their original paths.
+
+## Original paper
 Javi Lopez · 18 December 2026
 
 [Article (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Checks and scope](checks/README.md) · [Public workflow](https://github.com/Javilop/erdos-719-clique-gap/actions/workflows/verify.yml)
 
-## Two results
+### Two results
 
 Take **any** finite family of distinct four-element sets. Two sets touch if they have a triple in common. A packing contains no touching pair of distinct sets. A cover is a set of triples meeting every four-set by inclusion.
 
