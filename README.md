@@ -36,6 +36,8 @@ python3 -B checks/verify.py
 
 The driver compares all three outputs with the [record](checks/counts.txt). GitHub Actions also checks the [file hashes](SHA256SUMS) and archives the transcript.
 
+A [separate verification guide](VERIFICATION-GUIDE-29xp6a.md) checks Sections 3–12 line by line, maps the single use of the result through 23 and reviews the gap-six extension in `six/`.
+
 ## Credit and licences
 
 Javi Lopez directed this work and used OpenAI Codex (GPT-6) extensively for research, proof development, testing, coding and writing. The paper gives the mathematical sources and attribution. See [notices](THIRD-PARTY-NOTICES.md).
