@@ -24,6 +24,10 @@ For example, the bound for $g=5$ is 595 points. The finite reduction preserves t
 
 For [Erdős Problem 719](https://www.erdosproblems.com/719), apply the first result to the family of **all** tetrahedra in a triple system. It gives the conjectured decomposition bound under the gap hypothesis. Section 2 also explains the use in higher ranks via links. The gap is unbounded in general, as the connected examples in Section 12 illustrate.
 
+## The finite reduction on its own
+
+[A self-contained reading of Theorem 2](29xp6a-theorem-2.md) separates the finite reduction from the bound through packing number 23 used in Theorem 1. It explains the single exchange, the support count and the compression of exterior points. It gives a bound for searching for a possible counterexample, leaving the search itself open. This additional note was prepared using OpenAI Codex.
+
 ## Verification
 
 The proofs are written mathematics. The first uses the [earlier theorem through packing number 23](https://github.com/Javilop/erdos-719-twenty-three/tree/1cdd2979f1fab9fd198f8cba680d5607010e5f8e) and its finite checks. The second is independent of that result. The programs in this repository test local incidences, the graph arguments on small instances, compression and representative examples. They do not prove the general theorems or provide a Lean verification of them.
